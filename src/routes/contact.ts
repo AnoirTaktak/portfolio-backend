@@ -1,16 +1,17 @@
 import { Router } from "express";
 import {
-  getAllContacts,
-  createContact,
-  deleteContact,
-  updateContact,
+  getAllContacts,
+  createContact,
+  deleteContact,
+  updateContact, // Ce contrôleur devra être mis à jour
 } from "../controllers/contactController.js";
 
 const router = Router();
 
 router.get("/", getAllContacts);
 router.post("/", createContact);
-router.put("/:id", updateContact);
+// 🛑 CORRECTION ICI : RETIRER '/:id'
+router.put("/", updateContact); 
 router.delete("/:id", deleteContact);
 
 export default router;

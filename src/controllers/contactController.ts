@@ -20,12 +20,31 @@ export const createContact = async (req: Request, res: Response) => {
 };
 
 export const updateContact = async (req: Request, res: Response) => {
-  try {
-    const contact = await Contact.findByIdAndUpdate(req.params.id, req.body, { new: true });
-    res.json(contact);
-  } catch (error) {
-    res.status(500).json({ message: "Erreur lors de la mise à jour", error });
-  }
+try {
+ const newContactData = req.body; // C'est un tableau de tous les objets Contact
+
+// Logique de remplacement :
+// 1. Supprimer TOUS les documents existants dans la collection
+ await Contact.deleteMany({}); 
+
+ // 2. Insérer le nouveau tableau COMPLET de données envoyé par le frontend
+    // Si le tableau est vide, cela signifie que toutes les données ont été supprimées.
+    if (newContactData.length > 0) {
+        const result = await Contact.insertMany(newContactData);
+        return res.status(200).json(result);
+    }
+    
+ // Si le tableau est vide, on renvoie une réponse de succès
+    return res.status(200).json([]);
+    
+} catch (error) {
+ // En cas d'erreur (ex: validation Mongoose)
+console.error("Erreur lors du remplacement de la collection :", error);
+ res.status(500).json({ 
+        message: "Échec de la sauvegarde complète de la collection.", 
+        error 
+    });
+ }
 };
 
 export const deleteContact = async (req: Request, res: Response) => {

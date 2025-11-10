@@ -10,7 +10,7 @@ const router = Router();
 
 router.get("/", getAllLinks);
 router.post("/", createLink);
-router.put("/:id", updateLink);
+router.put("/", updateLink);
 router.delete("/:id", deleteLink);
 
 export default router;

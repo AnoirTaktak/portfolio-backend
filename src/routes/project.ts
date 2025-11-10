@@ -10,7 +10,7 @@ const router = Router();
 
 router.get("/", getAllProjects);
 router.post("/", createProject);
-router.put("/:id", updateProject);
+router.put("/", updateProject);
 router.delete("/:id", deleteProject);
 
 export default router;

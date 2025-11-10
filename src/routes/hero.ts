@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getHero, upsertHero } from "../controllers/heroController.js";
+import { getHero, updateHero,createHero } from "../controllers/heroController.js";
 
 const router = Router();
 
@@ -7,7 +7,7 @@ const router = Router();
 router.get("/", getHero);
 
 // Créer ou mettre à jour le Hero
-router.post("/", upsertHero);
-router.put("/", upsertHero);
+router.post("/", createHero);
+router.put("/", updateHero);
 
 export default router;

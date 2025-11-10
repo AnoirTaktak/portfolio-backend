@@ -1,8 +1,28 @@
 import mongoose, { Schema, Document } from "mongoose";
 
+// Structure de traduction standard (réutilisée ou définie ici)
+interface ILocalizedText {
+  fr: string;
+  en: string;
+  de?: string;
+  tr?: string;
+}
+
+const LocalizedTextSchema = new Schema<ILocalizedText>(
+    {
+        fr: { type: String, required: true },
+        en: { type: String, required: true },
+        de: String,
+        tr: String,
+    },
+    { _id: false }
+);
+
+
 export interface IProject extends Document {
-  title: string;
-  description: string;
+  // 💡 Changement de String à ILocalizedText
+  title: ILocalizedText;
+  description: ILocalizedText;
   technologies: string[];
   github?: string;
   demo?: string;
@@ -11,8 +31,9 @@ export interface IProject extends Document {
 
 const ProjectSchema = new Schema<IProject>(
   {
-    title: { type: String, required: true },
-    description: { type: String, required: true },
+    // 💡 Utilisation du schema pour le multilingue
+    title: { type: LocalizedTextSchema, required: true },
+    description: { type: LocalizedTextSchema, required: true },
     technologies: { type: [String], required: true },
     github: { type: String },
     demo: { type: String },

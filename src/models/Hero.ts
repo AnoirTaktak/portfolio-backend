@@ -1,20 +1,44 @@
+// src/models/Hero.ts (VERSION CORRIGÉE)
+
 import mongoose, { Schema, Document } from "mongoose";
 
+// --- Définition de la structure de LocalizedText (à importer/définir) ---
+interface ILocalizedText {
+  fr: string;
+  en: string;
+  de?: string;
+  tr?: string;
+}
+
+const LocalizedTextSchema = new Schema<ILocalizedText>(
+    {
+        fr: { type: String, required: true },
+        en: { type: String, required: true },
+        de: String,
+        tr: String,
+    },
+    { _id: false }
+);
+// ------------------------------------------------------------------------
+
 export interface IHero extends Document {
-  title: string;
-  subtitle: string;
-  description: string;
-  cvLink: string;
+  // Utilisez la référence d'interface pour les champs
+  title: ILocalizedText;
+  subtitle: ILocalizedText;
+  description: ILocalizedText;
+  cvLink?: string;
 }
 
 const HeroSchema = new Schema<IHero>(
-  {
-    title: { type: String, required: true },
-    subtitle: { type: String, required: true },
-    description: { type: String, required: true },
-    cvLink: { type: String, required: true },
-  },
-  { timestamps: true }
+  {
+    // 🔑 CORRECTION APPLIQUÉE : Utilisation de LocalizedTextSchema
+    title: { type: LocalizedTextSchema, required: true },
+    subtitle: { type: LocalizedTextSchema, required: true },
+    description: { type: LocalizedTextSchema, required: true },
+    
+    cvLink: { type: String },
+  },
+  { timestamps: true }
 );
 
 export default mongoose.model<IHero>("Hero", HeroSchema);

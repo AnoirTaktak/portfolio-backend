@@ -1,23 +1,15 @@
-import express from "express";
-import {
-  createAbout,
-  getAbout,
-  updateAbout,
-  deleteAbout,
-} from "../controllers/aboutController.js";
+import { Router } from "express";
+import { getAbout, updateAbout, createAbout } from "../controllers/aboutController.js";
 
-const router = express.Router();
+const router = Router();
 
-// ➕ Créer une section
-router.post("/", createAbout);
-
-// 📄 Lire la dernière section
+// Récupérer la section About
 router.get("/", getAbout);
 
-// ✏️ Modifier une section existante
-router.put("/:id", updateAbout);
+// Créer la section About (pour l'initialisation)
+router.post("/", createAbout);
 
-// 🗑️ Supprimer une section
-router.delete("/:id", deleteAbout);
+// Mettre à jour la section About (utilise findOneAndUpdate sans ID)
+router.put("/", updateAbout); 
 
 export default router;

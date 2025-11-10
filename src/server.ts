@@ -11,6 +11,7 @@ import formationRoutes from "./routes/formation.js";
 import projectRoutes from "./routes/project.js";
 import contactRoutes from "./routes/contact.js";
 import linkRoutes from "./routes/link.js";
+import compRoutes from "./routes/competence.js";
 
 dotenv.config();
 
@@ -29,6 +30,7 @@ app.use("/api/formations", formationRoutes);
 app.use("/api/projects", projectRoutes);
 app.use("/api/contacts", contactRoutes);
 app.use("/api/links", linkRoutes);
+app.use("/api/competences", compRoutes);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => logger.info(`🚀 Serveur démarré sur le port ${PORT}`));

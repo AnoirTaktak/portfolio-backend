@@ -10,7 +10,7 @@ const router = Router();
 
 router.get("/", getAllFormations);
 router.post("/", createFormation);
-router.put("/:id", updateFormation);
+router.put("/", updateFormation);
 router.delete("/:id", deleteFormation);
 
 export default router;
