@@ -6,13 +6,14 @@ import {
   updateExperience,
   deleteExperience,
 } from "../controllers/experienceController.js";
+import { authMiddleware } from "../middlewares/auth.js";
 
 const router = Router();
 
 router.get("/", getAllExperiences);
 router.get("/:id", getExperience);
-router.post("/", createExperience);
-router.put("/", updateExperience);
-router.delete("/:id", deleteExperience);
+router.post("/", authMiddleware,createExperience);
+router.put("/", authMiddleware, updateExperience);
+router.delete("/:id", authMiddleware, deleteExperience);
 
 export default router;

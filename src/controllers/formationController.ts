@@ -21,31 +21,30 @@ export const createFormation = async (req: Request, res: Response) => {
 
 // ... (getAllFormations, createFormation restent inchangés)
 
-export const updateFormation = async (req: Request, res: Response) => {
-  try {
-    const newFormData = req.body;
-    // 1. Supprimer TOUTES les formations existantes
-    await Formation.deleteMany({}); 
+export const updateFormation = async (req: Request, res: Response) => { try {
+ const newFormData = req.body;
+ // 1. Supprimer TOUTES les formations existantes
+ await Formation.deleteMany({}); 
 
-    // 🚨 CORRECTION : Nettoyer les anciens _id des objets entrants
-    const cleanedData = newFormData.map((formation: any) => {
-        const { _id, ...rest } = formation;
-        return rest; 
-    });
+ // 🚨 CORRECTION : Nettoyer les anciens _id des objets entrants
+ const cleanedData = newFormData.map((formation: any) => {
+ const { _id, ...rest } = formation;
+ return rest; 
+});
 
-    // 2. Insérer le nouveau tableau COMPLET
-    if (cleanedData.length > 0) {
-        const result = await Formation.insertMany(cleanedData);
-        return res.status(200).json(result);
-    }
-    return res.status(200).json([]);
-  } catch (error) {
-    console.error("Erreur lors du remplacement de la collection Formations :", error);
-    res.status(500).json({ 
-        message: "Échec de la sauvegarde complète des formations. (Vérifiez les données de validation)", 
-        error 
-    });
-  }
+ // 2. Insérer le nouveau tableau COMPLET
+ if (cleanedData.length > 0) {
+ const result = await Formation.insertMany(cleanedData);
+ return res.status(200).json(result);
+}
+ return res.status(200).json([]);
+} catch (error) {
+ console.error("Erreur lors du remplacement de la collection Formations :", error);
+ res.status(500).json({ 
+message: "Échec de la sauvegarde complète des formations. (Vérifiez les données de validation)", 
+ error 
+ });
+ }
 };
 
 // ... (deleteFormation reste inchangé)

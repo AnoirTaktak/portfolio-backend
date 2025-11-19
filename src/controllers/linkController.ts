@@ -22,30 +22,30 @@ export const createLink = async (req: Request, res: Response) => {
 // ... (getAllLinks, createLink restent inchangés)
 
 export const updateLink = async (req: Request, res: Response) => {
-  try {
-    const newLinkData = req.body;
-    // 1. Supprimer TOUS les liens existants
-    await Link.deleteMany({}); 
-    
-    // 🚨 CORRECTION : Nettoyer les anciens _id des objets entrants
-    const cleanedData = newLinkData.map((link: any) => {
-        const { _id, ...rest } = link;
-        return rest; 
-    });
+ try {
+ const newLinkData = req.body;
+ // 1. Supprimer TOUS les liens existants
+ await Link.deleteMany({}); 
+ 
+// 🚨 CORRECTION : Nettoyer les anciens _id des objets entrants
+const cleanedData = newLinkData.map((link: any) => {
+const { _id, ...rest } = link;
+ return rest; 
+});
 
-    // 2. Insérer le nouveau tableau COMPLET
-    if (cleanedData.length > 0) {
-        const result = await Link.insertMany(cleanedData);
-        return res.status(200).json(result);
-    }
-    return res.status(200).json([]);
-  } catch (error) {
-    console.error("Erreur lors du remplacement de la collection Liens :", error);
-    res.status(500).json({ 
-        message: "Échec de la sauvegarde complète des liens. (Vérifiez les données de validation)", 
-        error 
-    });
-  }
+// 2. Insérer le nouveau tableau COMPLET
+if (cleanedData.length > 0) {
+ const result = await Link.insertMany(cleanedData);
+ return res.status(200).json(result);
+ }
+ return res.status(200).json([]);
+ } catch (error) {
+ console.error("Erreur lors du remplacement de la collection Liens :", error);
+ res.status(500).json({ 
+ message: "Échec de la sauvegarde complète des liens. (Vérifiez les données de validation)", 
+ error 
+});
+ }
 };
 
 // ... (deleteLink reste inchangé)

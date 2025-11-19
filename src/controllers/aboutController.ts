@@ -31,15 +31,20 @@ export const createAbout = async (req: Request, res: Response) => {
 // Mettre à jour la section About (nous allons utiliser findOneAndUpdate pour ne pas avoir besoin de l'ID en paramètre, comme dans Hero)
 export const updateAbout = async (req: Request, res: Response) => {
   try {
-    // Trouve le dernier document et le met à jour
-    const about = await About.findOneAndUpdate({}, req.body, { 
-        new: true,
-        sort: { createdAt: -1 }, // S'assure de cibler le plus récent si plusieurs existent
-        upsert: true // Si aucun document n'existe, il en crée un
-    });
-    
-    res.json(about);
+    // Utilise $set pour s'assurer que tous les champs, y compris imageUrl, sont mis à jour
+    const updated = await About.findOneAndUpdate(
+      {},
+      { $set: req.body },
+      { new: true, upsert: true, sort: { createdAt: -1 } }
+    );
+
+    if (!updated) {
+      return res.status(404).json({ message: "Section About non trouvée ou non mise à jour." });
+    }
+
+    res.status(200).json(updated);
   } catch (error) {
+    console.error("Erreur updateAbout:", error);
     res.status(500).json({ message: "Erreur lors de la mise à jour de About", error });
   }
 };

@@ -26,7 +26,7 @@ export interface IHero extends Document {
   title: ILocalizedText;
   subtitle: ILocalizedText;
   description: ILocalizedText;
-  cvLink?: string;
+  cvLink?: ILocalizedText;
 }
 
 const HeroSchema = new Schema<IHero>(
@@ -36,7 +36,7 @@ const HeroSchema = new Schema<IHero>(
     subtitle: { type: LocalizedTextSchema, required: true },
     description: { type: LocalizedTextSchema, required: true },
     
-    cvLink: { type: String },
+    cvLink: { type: LocalizedTextSchema, default: {} },
   },
   { timestamps: true }
 );

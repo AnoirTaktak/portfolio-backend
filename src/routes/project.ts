@@ -5,12 +5,13 @@ import {
   updateProject,
   deleteProject,
 } from "../controllers/projectController.js";
+import { authMiddleware } from "../middlewares/auth.js";
 
 const router = Router();
 
 router.get("/", getAllProjects);
-router.post("/", createProject);
-router.put("/", updateProject);
-router.delete("/:id", deleteProject);
+router.post("/",authMiddleware, createProject);
+router.put("/", authMiddleware, updateProject);
+router.delete("/:id", authMiddleware, deleteProject);
 
 export default router;

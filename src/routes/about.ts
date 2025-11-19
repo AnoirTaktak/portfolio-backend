@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { getAbout, updateAbout, createAbout } from "../controllers/aboutController.js";
+import { authMiddleware } from "../middlewares/auth.js";
 
 const router = Router();
 
@@ -7,9 +8,9 @@ const router = Router();
 router.get("/", getAbout);
 
 // Créer la section About (pour l'initialisation)
-router.post("/", createAbout);
+router.post("/",authMiddleware, createAbout);
 
 // Mettre à jour la section About (utilise findOneAndUpdate sans ID)
-router.put("/", updateAbout); 
+router.put("/",authMiddleware, updateAbout); 
 
 export default router;

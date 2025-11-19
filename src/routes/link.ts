@@ -5,12 +5,13 @@ import {
   updateLink,
   deleteLink,
 } from "../controllers/linkController.js";
+import { authMiddleware } from "../middlewares/auth.js";
 
 const router = Router();
 
 router.get("/", getAllLinks);
-router.post("/", createLink);
-router.put("/", updateLink);
-router.delete("/:id", deleteLink);
+router.post("/",authMiddleware, createLink);
+router.put("/", authMiddleware,updateLink);
+router.delete("/:id",authMiddleware, deleteLink);
 
 export default router;

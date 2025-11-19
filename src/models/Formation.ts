@@ -24,8 +24,8 @@ export interface IFormation extends Document {
   titre: ILocalizedText; 
   lieu: ILocalizedText;
   annee: string;
-  lienDiplome?: string;
-  lienReleve?: string;
+  lienDiplome?: ILocalizedText;
+  lienReleve?: ILocalizedText;
 }
 
 const FormationSchema = new Schema<IFormation>(
@@ -34,8 +34,8 @@ const FormationSchema = new Schema<IFormation>(
     titre: { type: LocalizedTextSchema, required: true }, 
     lieu: { type: LocalizedTextSchema, required: true }, 
     annee: { type: String, required: true },
-    lienDiplome: { type: String },
-    lienReleve: { type: String },
+    lienDiplome: { type: LocalizedTextSchema, default: {} },
+    lienReleve: { type: LocalizedTextSchema, default: {} },
   },
   { timestamps: true }
 );
